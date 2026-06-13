@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora MEI 2026: vou estourar o limite de R$ 81 mil? | Radar do Teto MEI</title>
+<meta name="description" content="Calculadora grátis: descubra se vai estourar o teto de R$ 81 mil do MEI em 2026, quanto pode pagar de DAS complementar e o que muda ao virar ME. Sem cadastro, resultado na hora.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://daniel-filius.github.io/radar-teto-mei/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora MEI 2026: vou estourar o limite de R$ 81 mil?">
+<meta property="og:description" content="Faturamento + projeção → semáforo de risco do teto MEI, DAS complementar estimado e simulação MEI vs ME. Grátis e na hora.">
+<meta property="og:url" content="https://daniel-filius.github.io/radar-teto-mei/">
+<meta property="og:locale" content="pt_BR">
+<!-- Analytics plausível (sem custo, sem cookies): descomentar e trocar o domínio no deploy.
+     Plausible Community Edition pode rodar self-hosted no NAS, ou usar GoatCounter free tier.
+<script defer data-domain="daniel-filius.github.io/radar-teto-mei" src="https://plausible.io/js/script.js"></script>
+-->
+<style>
+  :root{
+    --verde:#1a8a4a; --verde-bg:#e6f5ec;
+    --amarelo:#b8860b; --amarelo-bg:#fdf6e3;
+    --vermelho:#c0392b; --vermelho-bg:#fdeceb;
+    --azul:#1c4e80; --texto:#1f2933; --cinza:#52606d; --linha:#e4e7eb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--texto);line-height:1.55;background:#fafbfc}
+  header{background:linear-gradient(135deg,#1c4e80,#2c6cb0);color:#fff;padding:2.4rem 1rem 2rem;text-align:center}
+  header h1{margin:0 0 .5rem;font-size:1.7rem;max-width:720px;margin-inline:auto}
+  header p{margin:0;opacity:.92;max-width:620px;margin-inline:auto;font-size:1.02rem}
+  main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 3rem}
+  .card{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:1.4rem;margin-bottom:1.4rem;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  h2{font-size:1.2rem;margin:0 0 1rem}
+  label{display:block;font-weight:600;margin:.9rem 0 .3rem;font-size:.95rem}
+  .hint{font-weight:400;color:var(--cinza);font-size:.82rem;display:block;margin-top:.15rem}
+  input[type=number],select{width:100%;padding:.65rem .7rem;border:1px solid #cbd2d9;border-radius:8px;font-size:1rem;background:#fff}
+  input:focus,select:focus{outline:2px solid #2c6cb0;border-color:#2c6cb0}
+  .row{display:flex;gap:1rem;flex-wrap:wrap}
+  .row>div{flex:1;min-width:160px}
+  button{cursor:pointer;border:none;border-radius:8px;font-weight:700;font-size:1rem;padding:.8rem 1rem;width:100%;margin-top:1.2rem;background:#1c4e80;color:#fff;transition:background .15s}
+  button:hover{background:#163d63}
+  #resultado{display:none;margin-top:1.4rem}
+  .semaforo{border-radius:12px;padding:1.1rem 1.2rem;margin-bottom:1rem;border:1px solid}
+  .semaforo h3{margin:0 0 .35rem;font-size:1.15rem}
+  .semaforo p{margin:0;font-size:.95rem}
+  .s-verde{background:var(--verde-bg);border-color:var(--verde);color:var(--verde)}
+  .s-amarelo{background:var(--amarelo-bg);border-color:var(--amarelo);color:var(--amarelo)}
+  .s-vermelho{background:var(--vermelho-bg);border-color:var(--vermelho);color:var(--vermelho)}
+  .bar{height:14px;border-radius:7px;background:#edf0f3;overflow:hidden;margin:.6rem 0 .3rem}
+  .bar>span{display:block;height:100%;border-radius:7px;transition:width .4s}
+  .barlbl{font-size:.8rem;color:var(--cinza);display:flex;justify-content:space-between}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem}
+  .box{background:#f7f9fb;border:1px solid var(--linha);border-radius:10px;padding:.9rem}
+  .box .k{font-size:.78rem;color:var(--cinza);text-transform:uppercase;letter-spacing:.03em}
+  .box .v{font-size:1.25rem;font-weight:700;margin-top:.2rem}
+  table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem}
+  th,td{text-align:left;padding:.55rem .4rem;border-bottom:1px solid var(--linha)}
+  th{color:var(--cinza);font-weight:600;font-size:.82rem;text-transform:uppercase}
+  .cta{display:block;text-align:center;background:#1a8a4a;color:#fff;text-decoration:none;font-weight:700;padding:.85rem 1rem;border-radius:8px;margin-top:1rem}
+  .cta:hover{background:#157a40}
+  .cta-sub{text-align:center;font-size:.82rem;color:var(--cinza);margin:.4rem 0 0}
+  .disclaimer{background:#fdf6e3;border:1px solid #e8d9a0;border-radius:10px;padding:.9rem 1rem;font-size:.85rem;color:#6b5d2e}
+  details{margin-top:.7rem}
+  summary{cursor:pointer;font-weight:600;color:var(--azul)}
+  details p,details li{font-size:.9rem;color:var(--cinza)}
+  footer{text-align:center;font-size:.8rem;color:var(--cinza);padding:1.5rem 1rem 2.5rem;max-width:720px;margin:0 auto}
+  footer a{color:var(--azul)}
+  .ok-msg{display:none;background:var(--verde-bg);border:1px solid var(--verde);color:var(--verde);border-radius:8px;padding:.8rem 1rem;margin-bottom:1rem;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h1>Vou estourar o limite de R$ 81 mil do MEI em 2026?</h1>
+  <p>Calculadora grátis: descubra seu risco de desenquadramento, quanto pode pagar de DAS complementar e o que muda se você virar ME. Resultado na hora, sem cadastro.</p>
+</header>
+
+<main>
+  <p class="ok-msg" id="okmsg">Pronto! Você vai receber um aviso quando chegar perto do teto. Confira sua caixa de entrada para confirmar o e-mail.</p>
+
+  <section class="card">
+    <h2>1. Preencha seus números</h2>
+    <form id="calc" autocomplete="off">
+      <label for="atividade">Tipo de atividade
+        <span class="hint">Define a alíquota aplicada ao excedente (tabela do Simples Nacional).</span>
+      </label>
+      <select id="atividade">
+        <option value="0.06" selected>Serviços (ex.: cabeleireiro, programador, consultoria) — 6%</option>
+        <option value="0.04">Comércio / venda de produtos — 4%</option>
+        <option value="0.045">Indústria / produção — 4,5%</option>
+      </select>
+
+      <div class="row">
+        <div>
+          <label for="faturado">Faturamento já realizado no ano (R$)
+            <span class="hint">Total que você emitiu/recebeu de janeiro até agora.</span>
+          </label>
+          <input type="number" id="faturado" min="0" step="100" placeholder="ex.: 38000" inputmode="decimal">
+        </div>
+        <div>
+          <label for="mes">Mês atual (1 a 12)
+            <span class="hint">Usado para projetar o ano inteiro no ritmo atual.</span>
+          </label>
+          <input type="number" id="mes" min="1" max="12" step="1" placeholder="ex.: 6" inputmode="numeric">
+        </div>
+      </div>
+
+      <label for="media">Faturamento médio que você espera por mês daqui pra frente (R$) <span class="hint">Opcional. Em branco = projeto pela sua média atual.</span></label>
+      <input type="number" id="media" min="0" step="100" placeholder="deixe em branco para usar a média atual" inputmode="decimal">
+
+      <button type="submit">Calcular meu risco</button>
+    </form>
+
+    <div id="resultado" aria-live="polite"></div>
+  </section>
+
+  <section class="card" id="alerta">
+    <h2>2. Receba um alerta antes de estourar</h2>
+    <p style="margin-top:0;color:var(--cinza);font-size:.95rem">Deixe seu e-mail e a gente te avisa quando seu faturamento projetado bater <strong>75%</strong> e <strong>90%</strong> do teto. Sem spam — só o aviso que importa.</p>
+    <!-- FormSubmit: troque o endpoint no deploy. _next aponta de volta com ?ok=1 para a confirmação. -->
+    <form id="wl" action="https://formsubmit.co/danielfilho8@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Novo lead — alerta de teto MEI">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://daniel-filius.github.io/radar-teto-mei/?ok=1#alerta">
+      <input type="text" name="_honey" style="display:none">
+      <label for="wl-email" style="margin-top:0">Seu melhor e-mail</label>
+      <input type="email" id="wl-email" name="email" required placeholder="seu@email.com">
+      <button type="submit">Quero ser avisado</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>3. Como o cálculo funciona</h2>
+    <div class="disclaimer">
+      <strong>Importante — isto não é aconselhamento contábil.</strong> Esta é uma ferramenta educativa de estimativa. Os valores são aproximados e usam as regras gerais do MEI vigentes em 2026 (teto de R$ 81.000/ano e tabela do Simples Nacional). Seu caso pode ter particularidades. Antes de qualquer decisão tributária, fale com um contador.
+    </div>
+    <details>
+      <summary>Regras usadas (2026)</summary>
+      <ul>
+        <li><strong>Teto MEI:</strong> R$ 81.000 por ano-calendário (média de R$ 6.750/mês).</li>
+        <li><strong>Excedeu em até 20%</strong> (faturou até R$ 97.200): você continua como MEI até dezembro e paga uma <strong>DAS complementar</strong> sobre a parte que passou de R$ 81.000, na alíquota do Simples Nacional da sua atividade (comércio 4%, indústria 4,5%, serviços 6%). A migração para ME ocorre em janeiro do ano seguinte.</li>
+        <li><strong>Excedeu em mais de 20%</strong> (faturou acima de R$ 97.200): o desenquadramento é <strong>retroativo a janeiro</strong> do mesmo ano. Você recalcula os tributos como Microempresa (ME) no Simples desde o início do ano, com juros e multa sobre as diferenças.</li>
+        <li><strong>MEI vs ME:</strong> a simulação compara o DAS fixo mensal do MEI com a estimativa de imposto como ME (alíquota inicial do Simples sobre o faturamento). A ME também passa a ter contabilidade obrigatória — custo não tributário não incluído aqui.</li>
+      </ul>
+      <p>Fontes da regra: Receita Federal / Simples Nacional, e cobertura de imprensa sobre o cruzamento CPF×CNPJ em 2026.</p>
+    </details>
+  </section>
+
+  <footer>
+    Radar do Teto MEI · ferramenta educativa gratuita · não é aconselhamento contábil.<br>
+    Os links de contabilidade podem ser de parceiros (afiliados). Isso não muda o preço para você.
+  </footer>
+</main>
+
+<script>
+const BRL = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const BRL2 = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:2,maximumFractionDigits:2});
+const TETO = 81000;
+const TETO_20 = 97200;          // teto + 20%
+const DAS_MEI_MENSAL = 76;      // DAS fixo médio do MEI/2026 (~INSS 5% s/ salário mínimo + ICMS/ISS). Aproximação.
+
+// CTA de afiliado: trocar pelo link real do programa (Contabilivre/Contsign) no deploy.
+const AFILIADO_URL = "AFFILIATE_URL";
+const TEM_AFILIADO = /^https?:\/\//.test(AFILIADO_URL); // só renderiza CTA externo quando há link real
+
+function projetar(faturado, mes, mediaFutura){
+  // faturamento dos meses restantes
+  const mesesRestantes = Math.max(0, 12 - mes);
+  let media;
+  if (mediaFutura && mediaFutura > 0) {
+    media = mediaFutura;
+  } else {
+    media = mes > 0 ? faturado / mes : 0; // média realizada
+  }
+  return faturado + media * mesesRestantes;
+}
+
+document.getElementById('calc').addEventListener('submit', function(e){
+  e.preventDefault();
+  const faturado = parseFloat(document.getElementById('faturado').value) || 0;
+  const mes = Math.min(12, Math.max(1, parseInt(document.getElementById('mes').value) || 1));
+  const mediaFutura = parseFloat(document.getElementById('media').value) || 0;
+  const aliq = parseFloat(document.getElementById('atividade').value);
+
+  const projetado = projetar(faturado, mes, mediaFutura);
+  const pct = projetado / TETO; // fração do teto
+  const excedente = Math.max(0, projetado - TETO);
+
+  // Semáforo
+  let cls, titulo, msg;
+  if (projetado <= TETO * 0.90){
+    cls='s-verde'; titulo='🟢 Risco baixo';
+    msg = `No ritmo atual você deve fechar o ano em ${BRL(projetado)} — dentro do teto de ${BRL(TETO)}.`;
+  } else if (projetado <= TETO){
+    cls='s-amarelo'; titulo='🟡 Atenção — chegando perto';
+    msg = `Projeção de ${BRL(projetado)}: muito perto do teto de ${BRL(TETO)}. Um mês forte pode te fazer estourar.`;
+  } else if (projetado <= TETO_20){
+    cls='s-vermelho'; titulo='🔴 Vai estourar (até 20% acima)';
+    msg = `Projeção de ${BRL(projetado)} — acima do teto, mas dentro dos 20% de tolerância (${BRL(TETO_20)}). Você paga DAS complementar e migra para ME em janeiro.`;
+  } else {
+    cls='s-vermelho'; titulo='🔴 Estouro grave (+20%)';
+    msg = `Projeção de ${BRL(projetado)} — mais de 20% acima do teto. O desenquadramento retroage a janeiro e você recalcula tudo como ME, com juros e multa. Procure um contador o quanto antes.`;
+  }
+
+  // DAS complementar (cenário até 20%): alíquota sobre o excedente
+  const dasComplementar = (projetado <= TETO_20) ? excedente * aliq : 0;
+
+  // Simulação MEI vs ME (anual, simplificada)
+  const meiAnual = DAS_MEI_MENSAL * 12;
+  const meAnual = projetado * aliq; // estimativa: alíquota inicial do Simples sobre faturamento
+  const aliqPct = (aliq*100).toLocaleString('pt-BR',{maximumFractionDigits:1});
+
+  const widthPct = Math.min(100, pct*100);
+  const barColor = projetado<=TETO*0.90 ? 'var(--verde)' : (projetado<=TETO ? 'var(--amarelo)' : 'var(--vermelho)');
+
+  let html = `
+    <div class="semaforo ${cls}">
+      <h3>${titulo}</h3>
+      <p>${msg}</p>
+    </div>
+    <div class="bar"><span style="width:${widthPct}%;background:${barColor}"></span></div>
+    <div class="barlbl"><span>${BRL(projetado)} projetado</span><span>${(pct*100).toLocaleString('pt-BR',{maximumFractionDigits:0})}% do teto</span></div>
+
+    <div class="grid2">
+      <div class="box"><div class="k">Faturamento projetado (ano)</div><div class="v">${BRL(projetado)}</div></div>
+      <div class="box"><div class="k">Excedente sobre o teto</div><div class="v">${excedente>0?BRL(excedente):'R$ 0'}</div></div>
+    </div>`;
+
+  if (excedente > 0 && projetado <= TETO_20){
+    html += `<div class="grid2"><div class="box" style="grid-column:1 / -1"><div class="k">DAS complementar estimado (${aliqPct}% sobre o excedente)</div><div class="v">${BRL2(dasComplementar)}</div></div></div>`;
+  }
+
+  html += `
+    <h3 style="margin:1.3rem 0 .4rem;font-size:1.05rem">MEI vs ME — estimativa anual de imposto</h3>
+    <table>
+      <tr><th>Regime</th><th>Base</th><th>Imposto/ano (estimado)</th></tr>
+      <tr><td>MEI (atual)</td><td>DAS fixo ~${BRL(DAS_MEI_MENSAL)}/mês</td><td>${BRL(meiAnual)}</td></tr>
+      <tr><td>ME no Simples</td><td>${aliqPct}% sobre ${BRL(projetado)}</td><td>~${BRL(meAnual)}</td></tr>
+    </table>
+    <p class="cta-sub" style="margin-top:.6rem">Estimativa simplificada. A ME tem alíquota progressiva e contabilidade obrigatória — números reais dependem do seu caso.</p>`;
+
+  // CTA de afiliado — mais forte quando o risco é alto
+  const ctaTexto = projetado > TETO
+    ? 'Falar com uma contabilidade online sobre a migração para ME →'
+    : 'Tirar dúvidas com uma contabilidade online (grátis) →';
+  if (TEM_AFILIADO) {
+    html += `
+    <a class="cta" href="${AFILIADO_URL}" target="_blank" rel="nofollow sponsored noopener" id="cta-afiliado">${ctaTexto}</a>
+    <p class="cta-sub">Parceiros que abrem ME e cuidam do Simples por você. Link de indicação.</p>`;
+  } else {
+    // Sem link de afiliado ainda: direciona pra captura de e-mail (lead próprio), sem link externo quebrado.
+    html += `
+    <a class="cta" href="#alerta" id="cta-afiliado">Quero ajuda de uma contabilidade quando virar ME →</a>
+    <p class="cta-sub">Deixe seu e-mail acima e te avisamos — e te conectamos a uma contabilidade parceira.</p>`;
+  }
+
+  const box = document.getElementById('resultado');
+  box.innerHTML = html;
+  box.style.display = 'block';
+  box.scrollIntoView({behavior:'smooth', block:'nearest'});
+
+  // hook de analytics (no-op se script não carregado)
+  if (window.plausible) window.plausible('calcular', {props:{semaforo:titulo}});
+  const cta = document.getElementById('cta-afiliado');
+  if (cta) cta.addEventListener('click', ()=>{ if(window.plausible) window.plausible('clique-afiliado'); });
+});
+
+// Confirmação pós-submit da waitlist: FormSubmit redireciona de volta com ?ok=1
+if (new URLSearchParams(location.search).get('ok') === '1'){
+  document.getElementById('okmsg').style.display = 'block';
+}
+</script>
+</body>
+</html>
